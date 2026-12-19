@@ -110,7 +110,7 @@ const TYPES=['Tất cả','Studio','1PN','1PN+1','2PN','2PN+1','3PN','3PN+1'];
 const PRICES=[['Mọi giá',0,1e9],['Dưới 2 tỷ',0,2000],['2 – 2,5 tỷ',2000,2500],['2,5 – 3 tỷ',2500,3000],['3 – 3,5 tỷ',3000,3500],['3,5 – 4 tỷ',3500,4000],['Trên 4 tỷ',4000,1e9]];
 const FLAGS=[['l','Sẵn sổ','Sẵn sổ'],['v','Không vay','Không vay'],['n','Full đồ','Full đồ']];
 let D=[],st={t:'Tất cả',z:'',p:0,f:{},q:'',s:'pa'},shown=40;
-try{const s=JSON.parse(localStorage.getItem('kt_f2')||'null');if(s)st={...st,...s,q:''}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('kt_f2')||'null');if(s)st={...st,...s,q:'',s:'pa'}}catch(e){}
 const save=()=>{try{localStorage.setItem('kt_f2',JSON.stringify(st))}catch(e){}};
 const ty=p=>(p/1000).toLocaleString('vi-VN',{maximumFractionDigits:2})+' tỷ';
 const tw0=o=>{const m=o.tw.match(/^([A-Z]+)(\d*)\.?(\d*)$/);if(!m)return o.tw;const[,a,b,c]=m;
