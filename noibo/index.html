@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>KT nội bộ</title>
+<meta name="claude:search" content="Bản nội bộ của danh sách căn hộ chuyển nhượng Vinhomes Smart City dạng app di động, có mã căn và liên hệ chủ nhà. Người xem lọc theo loại căn, phân khu, khoảng giá, tìm mã căn và sắp xếp theo giá, rồi bấm vào căn để xem chi tiết và nhắn Zalo. Giao diện thẻ trắng trên nền xám với dải đầu màu xanh lá, giống một ứng dụng rổ hàng bất động sản.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f3f5,#111314);--card:light-dark(#fff,#1b1e20);--ink:light-dark(#16181a,#eef0f1);--mute:light-dark(#6b7176,#9aa1a6);--line:light-dark(#e3e6e8,#2c3033);--g:#1f8a4c;--gd:light-dark(#166b3a,#5fd08f);--red:light-dark(#c0261d,#ff7a6e);--blue:light-dark(#0a62c9,#7fb6ff);--bt:light-dark(#e3f1fb,#16324a);--btx:light-dark(#0b5a8c,#9bd0ff);--yt:light-dark(#fdf0cc,#3d3214);--ytx:light-dark(#8a5200,#f3c86b);--gt:light-dark(#e2f4e9,#163524);--gtx:light-dark(#1c6b3e,#8fe0b0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--g);color:#fff;position:sticky;top:0;z-index:5}
+.hd{display:flex;gap:14px;align-items:center;padding:16px}
+.av{width:72px;height:72px;border-radius:50%;border:3px solid #fff;object-fit:cover;flex:none;background:#fff}
+.nm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.nm h1{font-size:26px;line-height:1.05;margin:0;font-weight:800}
+.zalo{background:#fff;color:#0a62c9;font-weight:800;text-decoration:none;border-radius:999px;padding:6px 14px;font-size:16px;white-space:nowrap}
+.sub{font-size:14px;opacity:.92;margin-top:4px}
+</style>
+<header><div class="wrap hd">
+<img class="av" src="../avatar.jpg" alt="Kiều Thương">
+<div>
+<div class="nm"><h1>Kiều Thương</h1><span class="zalo" style="background:#ffd54a;color:#4a3500">APP 2 · NỘI BỘ</span><a class="zalo" href="https://zalo.me/0942943688">Zalo 0942.943.688</a></div>
+<div class="sub">Quỹ chuyển nhượng Vinhomes Smart City · <b id="total">…</b> căn · cập nhật <span id="at">…</span></div>
+</div></div></header>
+
+<style>
+.ctl{background:var(--card);margin:12px;border:1px solid var(--line);border-radius:20px;padding:12px;display:grid;gap:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:40px;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.row{display:flex;gap:8px}
+.row input{flex:1;border:1.5px solid var(--line);background:transparent;border-radius:14px;padding:10px 14px;font-size:16px;min-height:46px}
+.row select{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px;font-size:16px;min-height:46px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.cnt{font-size:14px;color:var(--mute);margin:0 16px 4px}
+</style>
+<div class="wrap">
+<div class="ctl">
+<div class="row"><input id="q" type="search" placeholder="Tìm mã thật, mã CTV, SĐT chủ nhà…" autocomplete="off"><select id="sort" aria-label="Sắp xếp"><option value="pa">Mới cập nhật · rẻ → đắt</option><option value="pd">Giá cao → thấp</option><option value="ap">Giá/m² thấp</option><option value="nw">Căn mới nhất</option><option value="fd">Tầng cao → thấp</option></select></div>
+<div class="chips" id="types"></div>
+<div class="chips" id="zones"></div>
+<div class="chips" id="prices"></div>
+<div class="chips" id="flags"></div>
+</div>
+<p class="cnt" id="cnt"></p>
+
+<style>
+#list{display:grid;gap:12px;padding:0 12px 24px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;cursor:pointer;text-align:left;width:100%}
+.c h2{margin:0;font-size:19px;line-height:1.25;font-weight:800}
+.pr{text-align:right;grid-row:span 2}
+.pr b{display:block;color:var(--red);font-size:24px;font-weight:800;line-height:1.1;white-space:nowrap}
+.pr b.bp{color:light-dark(#a0400f,#ff9d63)}
+.pr small{color:var(--mute);font-size:13px;font-weight:600}
+.meta{color:var(--mute);font-size:15px}
+.meta strong{color:var(--ink);opacity:.8}
+.tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.t{font-size:13px;font-weight:700;border-radius:999px;padding:3px 11px;background:var(--bt);color:var(--btx)}
+.t.r{background:var(--red);color:#fff}.t.y{background:var(--yt);color:var(--ytx)}.t.g{background:var(--gt);color:var(--gtx)}
+.more{display:block;margin:0 auto 32px;border:0;background:var(--g);color:#fff;font-weight:700;border-radius:999px;padding:12px 28px;min-height:46px;cursor:pointer}
+.empty{text-align:center;color:var(--mute);padding:40px 16px}
+.sep{margin:8px 4px 0;font-size:14px;font-weight:700;color:var(--mute);border-top:1.5px dashed var(--line);padding-top:12px}
+</style>
+<div id="list" aria-live="polite"><p class="empty">Đang tải danh sách…</p></div>
+<button class="more" id="more" hidden>Xem thêm</button>
+
+<style>
+footer{text-align:center;color:var(--mute);font-size:13px;padding:8px 16px 40px}
+</style>
+<footer>Bản nội bộ – không gửi link này cho cộng tác viên hay khách. Link CTV dùng mã CTV, không có mã thật và SĐT chủ nhà.</footer>
+</div>
+
+<style>
+.dlg{border:0;padding:0;width:min(100%,560px);max-width:100%;margin:auto auto 0;border-radius:24px 24px 0 0;background:var(--card);color:var(--ink)}
+.dlg::backdrop{background:#0008}
+.dlg .in{padding:20px 20px 28px;display:grid;gap:14px}
+.dlg h3{margin:0;font-size:24px;line-height:1.15}
+.dlg .big{color:var(--red);font-size:30px;font-weight:800;line-height:1}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:15px}
+.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.act{display:flex;gap:8px;flex-wrap:wrap}
+.act a,.act button{flex:1;text-align:center;border-radius:14px;padding:12px;min-height:48px;font-weight:700;text-decoration:none;border:1.5px solid var(--line);background:transparent;cursor:pointer}
+.act .pri{background:#0a62c9;border-color:#0a62c9;color:#fff}
+.x{position:absolute;right:12px;top:10px;border:0;background:transparent;font-size:28px;width:44px;height:44px;cursor:pointer;color:var(--mute)}
+</style>
+<style>#lock{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:24px}#lock[hidden]{display:none}#lf{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;width:min(100%,360px);display:grid;gap:12px}#lf h2{margin:0;font-size:22px}#lf input{font-size:16px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;min-height:46px}#lf button{background:var(--g);color:#fff;border:0;border-radius:12px;min-height:46px;font-weight:700}#lm{margin:0;color:var(--mute);font-size:14px}</style>
+<div id="lock" hidden><form id="lf"><h2>App nội bộ</h2><input id="pw" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password" aria-label="Mật khẩu"><button>Mở khóa</button><p id="lm">Chỉ dành cho người được cấp mật khẩu.</p></form></div>
+<dialog class="dlg" id="dlg"><button class="x" id="x" aria-label="Đóng">×</button><div class="in" id="det"></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ZN={SA:'Sakura',GS:'Miami',I:'Imperia',V:'Victoria',TC:'Tonkin',S1:'Sapphire 1',S2:'Sapphire 2',S3:'Sapphire 3',S4:'Sapphire 4'};
+const TYPES=['Tất cả','Studio','1PN','1PN+1','2PN','2PN+1'];
+const PRICES=[['Mọi giá',0,1e9],['Dưới 2 tỷ',0,2000],['2 – 2,5 tỷ',2000,2500],['2,5 – 3 tỷ',2500,3000],['3 – 3,5 tỷ',3000,3500],['3,5 – 4 tỷ',3500,4000],['Trên 4 tỷ',4000,1e9]];
+const FLAGS=[['l','Sẵn sổ','Sẵn sổ'],['v','Không vay','Không vay'],['n','Full đồ','Full đồ']];
+let D=[],st={t:'Tất cả',z:'',p:0,f:{},q:'',s:'pa'},shown=40;
+try{const s=JSON.parse(localStorage.getItem('kt_f2')||'null');if(s)st={...st,...s,q:''}}catch(e){}
+const save=()=>{try{localStorage.setItem('kt_f2',JSON.stringify(st))}catch(e){}};
+const ty=p=>(p/1000).toLocaleString('vi-VN',{maximumFractionDigits:2})+' tỷ';
+const tw=o=>{const m=o.tw.match(/^([A-Z]+)(\d*)\.?(\d*)$/);if(!m)return o.tw;const[,a,b,c]=m;
+ if(a==='SA'||a==='GS')return (ZN[a]+' '+a+(c?+c:b)).trim();
+ if(a==='S'&&b)return 'S'+b+(c||'');
+ return ZN[a]?ZN[a]+' '+o.tw:o.tw};
+const lbl=o=>o.pl==='bao phí'?'bao phí':o.pl==='thương lượng'?'phí thương lượng':'giá thu về';
+const ph=s=>String(s||'').replace(/(^|[^\d])([35789]\d{8})(?!\d)/g,'$10$2');
+const age=o=>{const m=(o.u||'').match(/^(\d{1,2})\/(\d{1,2})$/);if(!m)return 1e9;const t=new Date(),n=new Date(t.getFullYear(),t.getMonth(),t.getDate()),d=new Date(n.getFullYear(),m[2]-1,+m[1]);if(d>n)d.setFullYear(d.getFullYear()-1);return Math.round((n-d)/864e5)};
+const isNew=o=>o.nw&&(Date.now()-new Date(o.nw+'T00:00:00+07:00'))<3*864e5;
+const tags=o=>[isNew(o)&&`<span class="t r">Mới</span>`,o.l&&`<span class="t">${esc(o.l)}</span>`,o.v==='Không vay'&&`<span class="t y">Không vay</span>`,o.n==='Full đồ'&&`<span class="t g">Full đồ</span>`].filter(Boolean).join('');
+const meta=o=>[`<strong>${esc(o.c)}</strong>`,o.i,o.a&&String(o.a).replace('.',',')+'m²',o.f&&'tầng '+o.f,o.d,o.n].filter(Boolean).map(x=>x.startsWith('<')?x:esc(x)).join(' · ');
+function chips(id,arr,cur,key){$(id).innerHTML=arr.map(([v,t])=>`<button class="chip" data-k="${key}" data-v="${esc(v)}" aria-pressed="${cur(v)}">${esc(t)}</button>`).join('')}
+function filt(){const q=st.q.toLowerCase().replace(/[\s.]/g,''),[,lo,hi]=PRICES[st.p];
+ let r=D.filter(o=>(st.t==='Tất cả'||o.t===st.t)&&(!st.z||o.z===st.z)&&o.p>=lo&&o.p<hi&&(!st.f.l||o.l==='Sẵn sổ')&&(!st.f.v||o.v==='Không vay')&&(!st.f.n||o.n==='Full đồ')&&(!q||(o.i+o.c+tw(o)+o.tw+ph(o.ph)).toLowerCase().replace(/[\s.]/g,'').includes(q)));
+ const k={nw:(a,b)=>(b.nw||'').localeCompare(a.nw||'')||a.p-b.p,pa:(a,b)=>a.p-b.p,pd:(a,b)=>b.p-a.p,fd:(a,b)=>(+b.f||0)-(+a.f||0),ap:(a,b)=>(a.a?a.p/a.a:1e9)-(b.a?b.p/b.a:1e9)}[st.s];r.sort(k);if(st.s!=='nw'){const a=r.filter(o=>age(o)<=45);const b=r.filter(o=>age(o)>45);if(st.s==='pa')b.sort((x,y)=>age(x)-age(y)||x.p-y.p);r=a.concat(b)}return r}
+function draw(){
+ chips('types',TYPES.map(t=>[t,t]),v=>v===st.t,'t');
+ const zs=[...new Set(D.filter(o=>st.t==='Tất cả'||o.t===st.t).map(o=>o.z))].sort();
+ chips('zones',[['','Mọi phân khu'],...zs.map(z=>[z,ZN[z]?ZN[z]+(z.length>1&&!z.startsWith('S')?' '+z:''):z])],v=>v===st.z,'z');
+ chips('prices',PRICES.map((p,i)=>[i,p[0]]),v=>+v===st.p,'p');
+ chips('flags',FLAGS.map(f=>[f[0],f[1]]),v=>!!st.f[v],'f');
+ const r=filt();$('cnt').textContent=r.length+' căn phù hợp';
+ $('list').innerHTML=r.length?r.slice(0,shown).map((o,j,A)=>(st.s!=='nw'&&age(o)>45&&(j===0||age(A[j-1])<=45)?'<p class="sep">Cập nhật trên 45 ngày – căn mới hỏi gần nhất xếp trước</p>':'')+`<button class="c" data-c="${esc(o.i)}"><h2>${esc(o.t)} · ${esc(tw(o))}</h2><div class="pr"><b class="${o.pl==='bao phí'?'bp':''}">${ty(o.p)}</b><small>${lbl(o)}</small></div><div class="meta">${meta(o)}</div><div class="tags">${tags(o)}${o.u?`<span class="t" style="background:none;color:var(--mute);font-weight:600">Cập nhật ${esc(o.u)}</span>`:''}${o.ph?`<span class="t g">☎ ${esc(ph(o.ph))}${o.on?' · '+esc(o.on):''}</span>`:''}</div></button>`).join(''):'<p class="empty">Chưa có căn nào khớp bộ lọc. Nhắn Zalo để chị Thương tìm giúp nhé.</p>';
+ $('more').hidden=r.length<=shown;$('more').textContent=`Xem thêm (${r.length-shown} căn)`;
+ $('sort').value=st.s;save()}
+function info(o){return `${o.t} ${tw(o)} – mã ${o.c} (${o.i})${o.a?' – '+o.a+'m²':''}${o.f?' – tầng '+o.f:''}${o.d?' – '+o.d:''}${o.n?' – '+o.n:''} – ${ty(o.p)} ${lbl(o)}`}
+function open(c){const o=D.find(x=>x.i===c);if(!o)return;
+ const rows=[['Mã căn thật',o.c],['Mã CTV',o.i],['SĐT chủ nhà',ph(o.ph)],['Chủ nhà',o.on],['Ghi chú',o.nt],['Cập nhật giá',o.u],['Loại căn',o.t],['Tòa',tw(o)],['Diện tích',o.a&&String(o.a).replace('.',',')+' m²'],['Tầng',o.f],['Hướng ban công',o.d],['View',o.vw],['Nội thất',o.n],['Pháp lý',o.l],['Vay',o.v],['Đơn giá',o.a&&Math.round(o.p/o.a)+' tr/m²']].filter(r=>r[1]);
+ $('det').innerHTML=`<h3>${esc(o.t)} · ${esc(tw(o))}</h3><div><span class="big">${ty(o.p)}</span> <small style="color:var(--mute);font-weight:600">${lbl(o)}</small></div><dl class="kv">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl><div class="act">${(ph(o.ph).match(/0\d{9}/)||[])[0]?`<a class="pri" href="https://zalo.me/${ph(o.ph).match(/0\d{9}/)[0]}">Zalo chủ nhà</a>`:''}<button id="cp2">Sao chép SĐT</button><button id="cp">Sao chép thông tin</button></div>`;
+ $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(info(o));$('cp').textContent='Đã sao chép ✓'}catch(e){$('cp').textContent='Không sao chép được'}};
+ const b2=$('cp2');b2.onclick=async()=>{try{await navigator.clipboard.writeText(ph(o.ph));b2.textContent='Đã sao chép ✓'}catch(e){b2.textContent='Không sao chép được'}};
+ $('dlg').showModal()}
+document.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){const{k,v}=b.dataset;
+  if(k==='t'){st.t=v;st.z=''}else if(k==='z')st.z=v;else if(k==='p')st.p=+v;else st.f[v]=!st.f[v];shown=40;draw();return}
+ const c=e.target.closest('.c');if(c)open(c.dataset.c)});
+$('more').onclick=()=>{shown+=40;draw()};
+$('q').oninput=e=>{st.q=e.target.value;shown=40;draw()};
+$('sort').onchange=e=>{st.s=e.target.value;draw()};
+$('x').onclick=()=>$('dlg').close();
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+addEventListener('claude:export',e=>e.detail.setRows('#list',filt().map(o=>({'Mã căn':o.c,'Mã CTV':o.i,'SĐT chủ nhà':ph(o.ph),'Chủ nhà':o.on,'Ghi chú':o.nt,'Loại':o.t,'Tòa':tw(o),'Diện tích':o.a||'','Tầng':o.f,'Hướng':o.d,'Nội thất':o.n,'Pháp lý':o.l,'Vay':o.v,'Giá':ty(o.p),'Loại giá':lbl(o)}))));
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));let E=null;
+async function unlock(raw){const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',true,['decrypt']);const t=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(E.iv)},k,b64(E.c));const d=JSON.parse(new TextDecoder().decode(t));D=d.u;$('at').textContent=d.at;$('total').textContent=D.length.toLocaleString('vi-VN');$('lock').hidden=true;draw();return raw}
+async function derive(pw){const b=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:b64(E.s),iterations:E.it,hash:'SHA-256'},b,256))}
+$('lf').onsubmit=async e=>{e.preventDefault();$('lm').textContent='Đang mở…';try{const raw=await unlock(await derive($('pw').value));try{localStorage.setItem('kt_k',btoa(String.fromCharCode(...raw)))}catch(e){}$('pw').value=''}catch(err){$('lm').textContent='Sai mật khẩu, thử lại.'}};
+fetch('data.enc',{cache:'no-store'}).then(r=>r.json()).then(async d=>{E=d;$('list').innerHTML='';let k=null;try{k=localStorage.getItem('kt_k')}catch(e){}if(k){try{await unlock(b64(k));return}catch(e){try{localStorage.removeItem('kt_k')}catch(e){}}}$('lock').hidden=false;$('pw').focus()}).catch(()=>{$('list').innerHTML='<p class="empty">Không tải được danh sách. Thử tải lại trang.</p>'});
+}
+</script>
+</body>
+</html>
