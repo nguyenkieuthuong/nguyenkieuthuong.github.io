@@ -106,35 +106,36 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:8px 16px 40px}
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ZN={SA:'Sakura',GS:'Miami',I:'Imperia',V:'Victoria',TC:'Tonkin',S1:'Sapphire 1',S2:'Sapphire 2',S3:'Sapphire 3',S4:'Sapphire 4'};
-const TYPES=['Tất cả','Studio','1PN','1PN+1','2PN','2PN+1'];
+const TYPES=['Tất cả','Studio','1PN','1PN+1','2PN','2PN+1','3PN','3PN+1'];
 const PRICES=[['Mọi giá',0,1e9],['Dưới 2 tỷ',0,2000],['2 – 2,5 tỷ',2000,2500],['2,5 – 3 tỷ',2500,3000],['3 – 3,5 tỷ',3000,3500],['3,5 – 4 tỷ',3500,4000],['Trên 4 tỷ',4000,1e9]];
 const FLAGS=[['l','Sẵn sổ','Sẵn sổ'],['v','Không vay','Không vay'],['n','Full đồ','Full đồ']];
 let D=[],st={t:'Tất cả',z:'',p:0,f:{},q:'',s:'pa'},shown=40;
 try{const s=JSON.parse(localStorage.getItem('kt_f2')||'null');if(s)st={...st,...s,q:''}}catch(e){}
 const save=()=>{try{localStorage.setItem('kt_f2',JSON.stringify(st))}catch(e){}};
 const ty=p=>(p/1000).toLocaleString('vi-VN',{maximumFractionDigits:2})+' tỷ';
-const tw=o=>{const m=o.tw.match(/^([A-Z]+)(\d*)\.?(\d*)$/);if(!m)return o.tw;const[,a,b,c]=m;
+const tw0=o=>{const m=o.tw.match(/^([A-Z]+)(\d*)\.?(\d*)$/);if(!m)return o.tw;const[,a,b,c]=m;
  if(a==='SA'||a==='GS')return (ZN[a]+' '+a+(c?+c:b)).trim();
  if(a==='S'&&b)return 'S'+b+(c||'');
  return ZN[a]?ZN[a]+' '+o.tw:o.tw};
+const tw=o=>o.zn?(o.zn==='Sapphire'&&o.tw?o.tw:(o.zn+' '+(o.tw||'')).trim()):tw0(o);
 const lbl=o=>o.pl==='bao phí'?'bao phí':o.pl==='thương lượng'?'phí thương lượng':'giá thu về';
 const ph=s=>String(s||'').replace(/(^|[^\d])([35789]\d{8})(?!\d)/g,'$10$2');
-const age=o=>{const m=(o.u||'').match(/^(\d{1,2})\/(\d{1,2})$/);if(!m)return 1e9;const t=new Date(),n=new Date(t.getFullYear(),t.getMonth(),t.getDate()),d=new Date(n.getFullYear(),m[2]-1,+m[1]);if(d>n)d.setFullYear(d.getFullYear()-1);return Math.round((n-d)/864e5)};
+const age=o=>{const m=(o.u||'').match(/^(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?$/);if(!m)return 1e9;const t=new Date(),n=new Date(t.getFullYear(),t.getMonth(),t.getDate()),d=new Date(m[3]?+m[3]:n.getFullYear(),m[2]-1,+m[1]);if(!m[3]&&d>n)d.setFullYear(d.getFullYear()-1);return Math.round((n-d)/864e5)};
 const isNew=o=>o.nw&&(Date.now()-new Date(o.nw+'T00:00:00+07:00'))<3*864e5;
 const tags=o=>[isNew(o)&&`<span class="t r">Mới</span>`,o.l&&`<span class="t">${esc(o.l)}</span>`,o.v==='Không vay'&&`<span class="t y">Không vay</span>`,o.n==='Full đồ'&&`<span class="t g">Full đồ</span>`].filter(Boolean).join('');
 const meta=o=>[`<strong>${esc(o.c)}</strong>`,o.i,o.a&&String(o.a).replace('.',',')+'m²',o.f&&'tầng '+o.f,o.d,o.n].filter(Boolean).map(x=>x.startsWith('<')?x:esc(x)).join(' · ');
 function chips(id,arr,cur,key){$(id).innerHTML=arr.map(([v,t])=>`<button class="chip" data-k="${key}" data-v="${esc(v)}" aria-pressed="${cur(v)}">${esc(t)}</button>`).join('')}
 function filt(){const q=st.q.toLowerCase().replace(/[\s.]/g,''),[,lo,hi]=PRICES[st.p];
- let r=D.filter(o=>(st.t==='Tất cả'||o.t===st.t)&&(!st.z||o.z===st.z)&&o.p>=lo&&o.p<hi&&(!st.f.l||o.l==='Sẵn sổ')&&(!st.f.v||o.v==='Không vay')&&(!st.f.n||o.n==='Full đồ')&&(!q||(o.i+o.c+tw(o)+o.tw+ph(o.ph)).toLowerCase().replace(/[\s.]/g,'').includes(q)));
- const k={nw:(a,b)=>(b.nw||'').localeCompare(a.nw||'')||a.p-b.p,pa:(a,b)=>a.p-b.p,pd:(a,b)=>b.p-a.p,fd:(a,b)=>(+b.f||0)-(+a.f||0),ap:(a,b)=>(a.a?a.p/a.a:1e9)-(b.a?b.p/b.a:1e9)}[st.s];r.sort(k);if(st.s!=='nw'){const a=r.filter(o=>age(o)<=45);const b=r.filter(o=>age(o)>45);if(st.s==='pa')b.sort((x,y)=>age(x)-age(y)||x.p-y.p);r=a.concat(b)}return r}
+ let r=D.filter(o=>(st.t==='Tất cả'||o.t===st.t)&&(!st.z||(o.zn||o.z)===st.z)&&o.p>=lo&&o.p<hi&&(!st.f.l||o.l==='Sẵn sổ')&&(!st.f.v||o.v==='Không vay')&&(!st.f.n||o.n==='Full đồ')&&(!q||(o.i+o.c+tw(o)+o.tw+ph(o.ph)).toLowerCase().replace(/[\s.]/g,'').includes(q)));
+ const k={nw:(a,b)=>(b.nw||'').localeCompare(a.nw||'')||a.p-b.p,pa:(a,b)=>a.p-b.p,pd:(a,b)=>b.p-a.p,fd:(a,b)=>(+b.f||0)-(+a.f||0),ap:(a,b)=>(a.a?a.p/a.a:1e9)-(b.a?b.p/b.a:1e9)}[st.s];r.sort(k);if(st.s!=='nw'){const a=r.filter(o=>age(o)<=45);r=a.concat(r.filter(o=>age(o)>45))}return r}
 function draw(){
  chips('types',TYPES.map(t=>[t,t]),v=>v===st.t,'t');
- const zs=[...new Set(D.filter(o=>st.t==='Tất cả'||o.t===st.t).map(o=>o.z))].sort();
- chips('zones',[['','Mọi phân khu'],...zs.map(z=>[z,ZN[z]?ZN[z]+(z.length>1&&!z.startsWith('S')?' '+z:''):z])],v=>v===st.z,'z');
+ const zs=[...new Set(D.filter(o=>st.t==='Tất cả'||o.t===st.t).map(o=>o.zn||o.z))].filter(Boolean).sort();if(st.z&&!zs.includes(st.z))st.z='';
+ chips('zones',[['','Mọi phân khu'],...zs.map(z=>[z,ZN[z]||z])],v=>v===st.z,'z');
  chips('prices',PRICES.map((p,i)=>[i,p[0]]),v=>+v===st.p,'p');
  chips('flags',FLAGS.map(f=>[f[0],f[1]]),v=>!!st.f[v],'f');
  const r=filt();$('cnt').textContent=r.length+' căn phù hợp';
- $('list').innerHTML=r.length?r.slice(0,shown).map((o,j,A)=>(st.s!=='nw'&&age(o)>45&&(j===0||age(A[j-1])<=45)?'<p class="sep">Cập nhật trên 45 ngày – căn mới hỏi gần nhất xếp trước</p>':'')+`<button class="c" data-c="${esc(o.i)}"><h2>${esc(o.t)} · ${esc(tw(o))}</h2><div class="pr"><b class="${o.pl==='bao phí'?'bp':''}">${ty(o.p)}</b><small>${lbl(o)}</small></div><div class="meta">${meta(o)}</div><div class="tags">${tags(o)}${o.u?`<span class="t" style="background:none;color:var(--mute);font-weight:600">Cập nhật ${esc(o.u)}</span>`:''}${o.ph?`<span class="t g">☎ ${esc(ph(o.ph))}${o.on?' · '+esc(o.on):''}</span>`:''}</div></button>`).join(''):'<p class="empty">Chưa có căn nào khớp bộ lọc. Nhắn Zalo để chị Thương tìm giúp nhé.</p>';
+ $('list').innerHTML=r.length?r.slice(0,shown).map((o,j,A)=>(st.s!=='nw'&&age(o)>45&&(j===0||age(A[j-1])<=45)?'<p class="sep">Cập nhật trên 45 ngày – cần hỏi lại giá</p>':'')+`<button class="c" data-c="${esc(o.i)}"><h2>${esc(o.t)} · ${esc(tw(o))}</h2><div class="pr"><b class="${o.pl==='bao phí'?'bp':''}">${ty(o.p)}</b><small>${lbl(o)}</small></div><div class="meta">${meta(o)}</div><div class="tags">${tags(o)}${o.u?`<span class="t" style="background:none;color:var(--mute);font-weight:600">Cập nhật ${esc(o.u.slice(0,5))}</span>`:''}${o.ph?`<span class="t g">☎ ${esc(ph(o.ph))}${o.on?' · '+esc(o.on):''}</span>`:''}</div></button>`).join(''):'<p class="empty">Chưa có căn nào khớp bộ lọc. Nhắn Zalo để chị Thương tìm giúp nhé.</p>';
  $('more').hidden=r.length<=shown;$('more').textContent=`Xem thêm (${r.length-shown} căn)`;
  $('sort').value=st.s;save()}
 function info(o){return `${o.t} ${tw(o)} – mã ${o.c} (${o.i})${o.a?' – '+o.a+'m²':''}${o.f?' – tầng '+o.f:''}${o.d?' – '+o.d:''}${o.n?' – '+o.n:''} – ${ty(o.p)} ${lbl(o)}`}
