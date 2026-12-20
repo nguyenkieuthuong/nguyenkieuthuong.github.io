@@ -123,7 +123,7 @@ const meta=o=>[`<strong>${esc(o.i)}</strong>`,o.a&&String(o.a).replace('.',',')+
 function chips(id,arr,cur,key){$(id).innerHTML=arr.map(([v,t])=>`<button class="chip" data-k="${key}" data-v="${esc(v)}" aria-pressed="${cur(v)}">${esc(t)}</button>`).join('')}
 function filt(){const q=st.q.toLowerCase().replace(/[\s.]/g,''),[,lo,hi]=PRICES[st.p];
  let r=D.filter(o=>(st.t==='Tất cả'||o.t===st.t)&&(!st.z||(o.zn||o.z)===st.z)&&o.p>=lo&&o.p<hi&&(!st.f.l||o.l==='Sẵn sổ')&&(!st.f.v||o.v==='Không vay')&&(!st.f.n||o.n==='Full đồ')&&(!q||(o.i+tw(o)+o.tw).toLowerCase().replace(/[\s.]/g,'').includes(q)));
- const k={nw:(a,b)=>(b.nw||'').localeCompare(a.nw||'')||a.p-b.p,pa:(a,b)=>a.p-b.p,pd:(a,b)=>b.p-a.p,fd:(a,b)=>(+b.f||0)-(+a.f||0),ap:(a,b)=>(a.a?a.p/a.a:1e9)-(b.a?b.p/b.a:1e9)}[st.s];r.sort(k);/* QUY TẮC CỐ ĐỊNH: căn cập nhật ≤45 ngày luôn lên đầu, với mọi bộ lọc/sắp xếp */{const a=r.filter(o=>age(o)<=45);r=a.concat(r.filter(o=>age(o)>45))}return r}
+ const k={nw:(a,b)=>(b.nw||'').localeCompare(a.nw||'')||a.p-b.p,pa:(a,b)=>a.p-b.p,pd:(a,b)=>b.p-a.p,fd:(a,b)=>({cao:3,trung:2,'thấp':1}[b.f]||0)-({cao:3,trung:2,'thấp':1}[a.f]||0),ap:(a,b)=>(a.a?a.p/a.a:1e9)-(b.a?b.p/b.a:1e9)}[st.s];r.sort(k);/* QUY TẮC CỐ ĐỊNH: căn cập nhật ≤45 ngày luôn lên đầu, với mọi bộ lọc/sắp xếp */{const a=r.filter(o=>age(o)<=45);r=a.concat(r.filter(o=>age(o)>45))}return r}
 function draw(){
  chips('types',TYPES.map(t=>[t,t]),v=>v===st.t,'t');
  const zs=[...new Set(D.filter(o=>st.t==='Tất cả'||o.t===st.t).map(o=>o.zn||o.z))].filter(Boolean).sort();if(st.z&&!zs.includes(st.z))st.z='';

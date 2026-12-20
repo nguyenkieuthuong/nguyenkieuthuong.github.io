@@ -177,6 +177,8 @@ for k in sorted(recs):
         nts = [s.strip() for s in o['_nt'].split('\n') if s.strip()]
         x.update(c=o['_c'], ph=re.sub(r'\s*\n\s*', ' / ', o['_ph']), on=o['_on'], nt=' | '.join(nts[-2:])[:240])
     x.update({kk: vv for kk, vv in o.items() if not kk.startswith('_')})
+    if not FULL and x.get('f'):  # app CTV: chỉ hiện khoảng tầng, không lộ tầng chính xác
+        n = int(x['f']); x['f'] = 'thấp' if n < 10 else 'trung' if n <= 25 else 'cao'
     out.append({kk: vv for kk, vv in x.items() if vv not in ('', None)})
 from collections import Counter
 print(len(out), Counter(o['t'] for o in out).most_common(), Counter(o['zn'] for o in out).most_common(), file=sys.stderr)
