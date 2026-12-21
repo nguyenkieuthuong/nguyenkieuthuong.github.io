@@ -8,3 +8,4 @@
 2. Mặc định trong mỗi nhóm xếp giá rẻ → đắt.
 3. Mọi thay đổi phải áp dụng đồng thời cho cả 2 app (`index.html` và `noibo/index.html`).
 4. App cộng tác viên không bao giờ chứa mã căn thật hay SĐT chủ nhà.
+5. App nội bộ có công cụ "Tính giao nhận": đọc ảnh phiếu giá ngay trên máy (không gửi ảnh đi), tiền giao nhận = giá bán − tiền còn phải đóng CĐT.

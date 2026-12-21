@@ -50,7 +50,7 @@ header{background:var(--g);color:#fff;position:sticky;top:0;z-index:5}
 </style>
 <div class="wrap">
 <div class="ctl">
-<div class="row"><input id="q" type="search" placeholder="Tìm mã thật, mã CTV, SĐT chủ nhà…" autocomplete="off"><select id="sort" aria-label="Sắp xếp"><option value="pa">Mới cập nhật · rẻ → đắt</option><option value="pd">Giá cao → thấp</option><option value="ap">Giá/m² thấp</option><option value="nw">Căn mới nhất</option><option value="fd">Tầng cao → thấp</option></select></div>
+<div class="row"><input id="q" type="search" placeholder="Tìm mã thật, mã CTV, SĐT chủ nhà…" autocomplete="off"><button class="tbtn" id="pgo0" type="button">Tính giao nhận</button><select id="sort" aria-label="Sắp xếp"><option value="pa">Mới cập nhật · rẻ → đắt</option><option value="pd">Giá cao → thấp</option><option value="ap">Giá/m² thấp</option><option value="nw">Căn mới nhất</option><option value="fd">Tầng cao → thấp</option></select></div>
 <div class="chips" id="types"></div>
 <div class="chips" id="zones"></div>
 <div class="chips" id="prices"></div>
@@ -99,6 +99,18 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:8px 16px 40px}
 </style>
 <style>#lock{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:24px}#lock[hidden]{display:none}#lf{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;width:min(100%,360px);display:grid;gap:12px}#lf h2{margin:0;font-size:22px}#lf input{font-size:16px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;min-height:46px}#lf button{background:var(--g);color:#fff;border:0;border-radius:12px;min-height:46px;font-weight:700}#lm{margin:0;color:var(--mute);font-size:14px}</style>
 <div id="lock" hidden><form id="lf"><h2>App nội bộ</h2><input id="pw" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password" aria-label="Mật khẩu"><button>Mở khóa</button><p id="lm">Chỉ dành cho người được cấp mật khẩu.</p></form></div>
+<style>.tbtn{flex:none;border:0;background:var(--g);color:#fff;font-weight:700;border-radius:14px;padding:0 12px;min-height:46px;cursor:pointer}
+#pg label{display:grid;gap:4px;font-size:14px;color:var(--mute)}#pg input{font-size:16px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;min-height:44px;color:var(--ink)}
+#pgr{display:grid;gap:6px;background:var(--bg);border-radius:14px;padding:12px}#pgr div{display:flex;justify-content:space-between;gap:12px}#pgr b{font-size:18px}#pgr .big2{color:var(--red);font-size:24px}#pgs{margin:0;font-size:14px;color:var(--mute)}</style>
+<dialog class="dlg" id="pg"><button class="x" id="pgx" aria-label="Đóng">×</button><div class="in">
+<h3>Tính tiền giao nhận</h3><p id="pgt0" style="margin:0;color:var(--mute)"></p>
+<label>Ảnh chụp phiếu giá<input type="file" id="pgf" accept="image/*"></label>
+<p id="pgs">Ảnh chỉ được đọc trên máy của bạn, không gửi đi đâu. Kiểm tra lại các số app đọc được trước khi báo khách.</p>
+<label>Giá bán (đồng)<input id="pgb" inputmode="numeric"></label>
+<label>Tổng giá trị hợp đồng (đồng)<input id="pgtt" inputmode="numeric"></label>
+<label>Đã thanh toán CĐT (đồng)<input id="pgd" inputmode="numeric"></label>
+<label>Còn phải đóng CĐT (đồng)<input id="pgc" inputmode="numeric"></label>
+<div id="pgr"></div><div class="act"><button id="pgcp">Sao chép kết quả</button></div></div></dialog>
 <dialog class="dlg" id="dlg"><button class="x" id="x" aria-label="Đóng">×</button><div class="in" id="det"></div></dialog>
 
 <script>
@@ -141,13 +153,36 @@ function draw(){
 function info(o){return `${o.t} ${tw(o)} – mã ${o.c} (${o.i})${o.a?' – '+o.a+'m²':''}${o.f?' – tầng '+o.f:''}${o.d?' – '+o.d:''}${o.n?' – '+o.n:''} – ${ty(o.p)} ${lbl(o)}`}
 function open(c){const o=D.find(x=>x.i===c);if(!o)return;
  const rows=[['Mã căn thật',o.c],['Mã CTV',o.i],['SĐT chủ nhà',ph(o.ph)],['Chủ nhà',o.on],['Ghi chú',o.nt],['Cập nhật giá',o.u],['Loại căn',o.t],['Tòa',tw(o)],['Diện tích',o.a&&String(o.a).replace('.',',')+' m²'],['Tầng',o.f],['Hướng ban công',o.d],['View',o.vw],['Nội thất',o.n],['Pháp lý',o.l],['Vay',o.v],['Đơn giá',o.a&&Math.round(o.p/o.a)+' tr/m²']].filter(r=>r[1]);
- $('det').innerHTML=`<h3>${esc(o.t)} · ${esc(tw(o))}</h3><div><span class="big">${ty(o.p)}</span> <small style="color:var(--mute);font-weight:600">${lbl(o)}</small></div><dl class="kv">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl><div class="act">${(ph(o.ph).match(/0\d{9}/)||[])[0]?`<a class="pri" href="https://zalo.me/${ph(o.ph).match(/0\d{9}/)[0]}">Zalo chủ nhà</a>`:''}<button id="cp2">Sao chép SĐT</button><button id="cp">Sao chép thông tin</button></div>`;
+ $('det').innerHTML=`<h3>${esc(o.t)} · ${esc(tw(o))}</h3><div><span class="big">${ty(o.p)}</span> <small style="color:var(--mute);font-weight:600">${lbl(o)}</small></div><dl class="kv">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl><div class="act">${(ph(o.ph).match(/0\d{9}/)||[])[0]?`<a class="pri" href="https://zalo.me/${ph(o.ph).match(/0\d{9}/)[0]}">Zalo chủ nhà</a>`:''}<button id="pgo">Tính giao nhận</button><button id="cp2">Sao chép SĐT</button><button id="cp">Sao chép thông tin</button></div>`;
  $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(info(o));$('cp').textContent='Đã sao chép ✓'}catch(e){$('cp').textContent='Không sao chép được'}};
- const b2=$('cp2');b2.onclick=async()=>{try{await navigator.clipboard.writeText(ph(o.ph));b2.textContent='Đã sao chép ✓'}catch(e){b2.textContent='Không sao chép được'}};
+ $('pgo').onclick=()=>{$('dlg').close();openPG(o)};const b2=$('cp2');b2.onclick=async()=>{try{await navigator.clipboard.writeText(ph(o.ph));b2.textContent='Đã sao chép ✓'}catch(e){b2.textContent='Không sao chép được'}};
  $('dlg').showModal()}
 document.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){const{k,v}=b.dataset;
   if(k==='t'){st.t=v;st.z=''}else if(k==='z')st.z=v;else if(k==='p')st.p=+v;else st.f[v]=!st.f[v];shown=40;draw();return}
  const c=e.target.closest('.c');if(c)open(c.dataset.c)});
+const vn=n=>Math.round(n).toLocaleString('vi-VN'),num=i=>+($(i).value.replace(/\D/g,''))||0,fmtIn=i=>{const n=num(i);$(i).value=n?vn(n):''};
+const tyd=n=>(n/1e9).toLocaleString('vi-VN',{maximumFractionDigits:3})+' tỷ';let pgU=null;
+function openPG(o){pgU=o||null;$('pgt0').textContent=o?`${o.t} · ${tw(o)} · ${o.c||''}`:'Nhập giá bán và ảnh phiếu giá';['pgtt','pgd','pgc'].forEach(i=>$(i).value='');$('pgf').value='';$('pgb').value=o?vn(o.p*1e6):'';calcPG();$('pg').showModal()}
+function calcPG(){const b=num('pgb'),t=num('pgtt'),d0=num('pgd'),c0=num('pgc');const c=c0||(t&&d0?t-d0:0),d=d0||(t&&c0?t-c0:0);
+ const rows=[['Đã vào CĐT',d?vn(d)+' đ':'—'],['Còn phải đóng CĐT',c?vn(c)+' đ':'—'],t&&d?['Tỷ lệ đã đóng',(d/t*100).toFixed(1)+'%']:null].filter(Boolean);
+ const g=b&&c?b-c:0;$('pgr').innerHTML=rows.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')+(b&&c?`<div><span>Tiền giao nhận<br><small>(giá bán − còn phải đóng CĐT)</small></span><b class="big2">${vn(g)} đ</b></div><div><span></span><span>≈ ${tyd(g)}</span></div>`+(g<0?'<div style="color:var(--red)">Giá bán thấp hơn số còn phải đóng CĐT, kiểm tra lại số.</div>':''):'<div style="color:var(--mute)">Cần giá bán và số còn phải đóng (hoặc tổng giá trị + đã thanh toán).</div>');
+ return {b,d,c,g}}
+['pgb','pgtt','pgd','pgc'].forEach(i=>{$(i).addEventListener('input',calcPG);$(i).addEventListener('blur',()=>fmtIn(i))});
+$('pgx').onclick=()=>$('pg').close();$('pgo0').onclick=()=>openPG(null);
+$('pgcp').onclick=async()=>{const r=calcPG();const t=`${pgU?`${pgU.t} ${tw(pgU)} (${pgU.c||pgU.i})\n`:''}Giá bán: ${vn(r.b)} đ\nĐã vào CĐT: ${r.d?vn(r.d)+' đ':'—'}\nCòn phải đóng CĐT: ${vn(r.c)} đ\nTiền giao nhận: ${vn(r.g)} đ`;try{await navigator.clipboard.writeText(t);$('pgcp').textContent='Đã sao chép ✓'}catch(e){$('pgcp').textContent='Không sao chép được'}};
+const un=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
+const nums=s=>(s.match(/\d{1,3}(?:[.,\s]\d{3}){2,}/g)||[]).map(x=>+x.replace(/\D/g,'')).filter(n=>n>=1e6);
+function pick(text){const L=text.split('\n'),r={};L.forEach((l,i)=>{const u=un(l);let n=nums(l);if(!n.length&&L[i+1])n=nums(L[i+1]);if(!n.length)return;const v=Math.max(...n);
+ if(!r.t&&/tong gia tri|gia tri hop dong|tong gia ban|gia ban can ho|tong cong/.test(u))r.t=v;
+ else if(!r.d&&/da thanh toan|da nop|da dong|so tien da|da tt/.test(u))r.d=v;
+ else if(!r.c&&/con phai|con lai|chua thanh toan|phai nop them|so tien con/.test(u))r.c=v});return r}
+function loadTess(){return window.Tesseract?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+$('pgf').onchange=async e=>{const f=e.target.files[0];if(!f)return;const st=$('pgs');try{st.textContent='Đang tải bộ đọc chữ (lần đầu hơi lâu)…';await loadTess();
+ const w=await Tesseract.createWorker('vie',1,{logger:m=>{if(m.status==='recognizing text')st.textContent='Đang đọc phiếu giá… '+Math.round(m.progress*100)+'%'}});
+ const {data:{text}}=await w.recognize(f);await w.terminate();const r=pick(text);
+ if(r.t)$('pgtt').value=vn(r.t);if(r.d)$('pgd').value=vn(r.d);if(r.c)$('pgc').value=vn(r.c);
+ const got=['t','d','c'].filter(k=>r[k]).length;st.textContent=got?`Đã đọc được ${got}/3 số. Kiểm tra và sửa nếu sai.`:'Không tìm thấy số tiền trong ảnh. Bạn nhập tay các ô bên dưới nhé.';calcPG()}
+ catch(err){st.textContent='Không đọc được ảnh (lỗi mạng hoặc ảnh mờ). Bạn nhập tay các ô bên dưới nhé.'}};
 $('more').onclick=()=>{shown+=40;draw()};
 $('q').oninput=e=>{st.q=e.target.value;shown=40;draw()};
 $('sort').onchange=e=>{st.s=e.target.value;draw()};
