@@ -59,14 +59,14 @@ header{background:var(--g);color:#fff;position:sticky;top:0;z-index:5}
 <p class="cnt" id="cnt"></p>
 
 <style>
-#list{display:grid;gap:12px;padding:0 12px 24px}
-.c{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;cursor:pointer;text-align:left;width:100%}
-.c h2{margin:0;font-size:19px;line-height:1.25;font-weight:800}
+#list{display:grid;gap:6px;padding:0 8px 24px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;cursor:pointer;text-align:left;width:100%}
+.c h2{margin:0;font-size:16px;line-height:1.3;font-weight:800;display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px}.c h2 .t{font-size:11px;padding:1px 7px}
 .pr{text-align:right;grid-row:span 2}
-.pr b{display:block;color:var(--red);font-size:24px;font-weight:800;line-height:1.1;white-space:nowrap}
+.pr b{display:block;color:var(--red);font-size:19px;font-weight:800;line-height:1.1;white-space:nowrap}
 .pr b.bp{color:light-dark(#a0400f,#ff9d63)}
-.pr small{color:var(--mute);font-size:13px;font-weight:600}
-.meta{color:var(--mute);font-size:15px}
+.pr small{color:var(--mute);font-size:11px;font-weight:600}
+.meta{color:var(--mute);font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .meta strong{color:var(--ink);opacity:.8}
 .tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .t{font-size:13px;font-weight:700;border-radius:999px;padding:3px 11px;background:var(--bt);color:var(--btx)}
@@ -138,7 +138,7 @@ function draw(){
  chips('prices',PRICES.map((p,i)=>[i,p[0]]),v=>+v===st.p,'p');
  chips('flags',FLAGS.map(f=>[f[0],f[1]]),v=>!!st.f[v],'f');
  const r=filt();$('cnt').textContent=r.length+' căn phù hợp';
- $('list').innerHTML=r.length?r.slice(0,shown).map((o,j,A)=>(age(o)>45&&(j===0||age(A[j-1])<=45)?'<p class="sep">Cập nhật trên 45 ngày – cần hỏi lại giá</p>':'')+`<button class="c" data-c="${esc(o.i)}"><h2>${esc(o.t)} · ${esc(tw(o))}</h2><div class="pr"><b class="${o.pl==='bao phí'?'bp':''}">${ty(o.p)}</b><small>${lbl(o)}</small></div><div class="meta">${meta(o)}</div><div class="tags">${tags(o)}${o.u?`<span class="t" style="background:none;color:var(--mute);font-weight:600">Cập nhật ${esc(o.u.slice(0,5))}</span>`:''}${o.ph?`<span class="t g">☎ ${esc(ph(o.ph))}${o.on?' · '+esc(o.on):''}</span>`:''}</div></button>`).join(''):'<p class="empty">Chưa có căn nào khớp bộ lọc. Nhắn Zalo để chị Thương tìm giúp nhé.</p>';
+ $('list').innerHTML=r.length?r.slice(0,shown).map((o,j,A)=>(age(o)>45&&(j===0||age(A[j-1])<=45)?'<p class="sep">Cập nhật trên 45 ngày – cần hỏi lại giá</p>':'')+`<button class="c" data-c="${esc(o.i)}"><h2>${esc(o.t)} · ${esc(tw(o))} ${tags(o)}</h2><div class="pr"><b class="${o.pl==='bao phí'?'bp':''}">${ty(o.p)}</b><small>${lbl(o)}</small></div><div class="meta">${meta(o)}${o.u?` · Cập nhật ${esc(o.u.slice(0,5))}`:''}${o.ph?` · <b style=\"color:var(--ink)\">☎ ${esc(ph(o.ph))}</b>${o.on?' '+esc(o.on):''}`:''}</div></button>`).join(''):'<p class="empty">Chưa có căn nào khớp bộ lọc. Nhắn Zalo để chị Thương tìm giúp nhé.</p>';
  $('more').hidden=r.length<=shown;$('more').textContent=`Xem thêm (${r.length-shown} căn)`;
  $('sort').value=st.s;save()}
 function info(o){return `${o.t} ${tw(o)} – mã ${o.c} (${o.i})${o.a?' – '+o.a+'m²':''}${o.f?' – tầng '+o.f:''}${o.d?' – '+o.d:''}${o.n?' – '+o.n:''} – ${ty(o.p)} ${lbl(o)}`}
@@ -165,6 +165,6 @@ $('lf').onsubmit=async e=>{e.preventDefault();$('lm').textContent='Đang mở…
 fetch('data.enc',{cache:'no-store'}).then(r=>r.json()).then(async d=>{E=d;$('list').innerHTML='';let k=null;try{k=localStorage.getItem('kt_k')}catch(e){}if(k){try{await unlock(b64(k));return}catch(e){try{localStorage.removeItem('kt_k')}catch(e){}}}$('lock').hidden=false;$('pw').focus()}).catch(()=>{$('list').innerHTML='<p class="empty">Không tải được danh sách. Thử tải lại trang.</p>'});
 }
 </script>
-<script src="dongvon.js?v=1027"></script>
+<script src="dongvon.js?v=1028"></script>
 </body>
 </html>
