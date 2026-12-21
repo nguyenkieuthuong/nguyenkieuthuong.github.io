@@ -21,7 +21,7 @@
 .pc .tag{display:inline-block;margin-top:10px;background:#f6c343;color:#3a2a00;font-weight:800;border-radius:999px;padding:5px 12px;font-size:13px}
 .pc .bx{background:#fff;margin:10px;border-radius:14px;padding:6px 14px}.pc .bx h4{margin:8px 0 4px;font-size:17px}
 .pc .r{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #eceeed}.pc .r:last-child{border:0}.pc .r b{white-space:nowrap}.pc .r small{color:#7a8085}
-.pc .r.t{background:#c0261d;color:#fff;font-size:17px;font-weight:700;border:0;border-radius:999px;padding:9px 14px;margin:6px 0}.pc .r.t b{font-size:18px;color:#fff}.pc .w{color:#c2410c;font-size:13px;font-weight:700;padding:4px 0 8px}
+.pc .r.t{background:#e3f3e8;color:#14532d;border-left:5px solid #1f8a4c;font-size:17px;font-weight:700;border-radius:10px;padding:10px 14px;margin:6px 0}.pc .r.t b{font-size:19px;color:#0f5132}.pc .w{color:#c2410c;font-size:13px;font-weight:700;padding:4px 0 8px}
 .pc .f{background:#166b3a;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}.pc .f b{font-size:18px}
 </style>
 <dialog class="dlg" id="dv"><button class="x" id="dvx" aria-label="Đóng">×</button><div class="in">
