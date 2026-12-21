@@ -165,6 +165,6 @@ $('lf').onsubmit=async e=>{e.preventDefault();$('lm').textContent='Đang mở…
 fetch('data.enc',{cache:'no-store'}).then(r=>r.json()).then(async d=>{E=d;$('list').innerHTML='';let k=null;try{k=localStorage.getItem('kt_k')}catch(e){}if(k){try{await unlock(b64(k));return}catch(e){try{localStorage.removeItem('kt_k')}catch(e){}}}$('lock').hidden=false;$('pw').focus()}).catch(()=>{$('list').innerHTML='<p class="empty">Không tải được danh sách. Thử tải lại trang.</p>'});
 }
 </script>
-<script src="dongvon.js"></script>
+<script src="dongvon.js?v=1027"></script>
 </body>
 </html>
