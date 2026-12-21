@@ -43,13 +43,13 @@ header{background:var(--g);color:#fff;position:sticky;top:0;z-index:5}
 .chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
 .row{display:flex;gap:8px}
 .row input{flex:1;border:1.5px solid var(--line);background:transparent;border-radius:14px;padding:10px 14px;font-size:16px;min-height:46px}
-.row select{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px;font-size:16px;min-height:46px}
+.row input{min-width:0}.row select{flex:none;width:104px;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px 6px;font-size:16px;min-height:46px}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .cnt{font-size:14px;color:var(--mute);margin:0 16px 4px}
 </style>
 <div class="wrap">
 <div class="ctl">
-<div class="row"><input id="q" type="search" placeholder="Tìm mã căn, tòa… (vd STU.5543, SA5)" autocomplete="off"><select id="sort" aria-label="Sắp xếp"><option value="pa">Mới cập nhật · rẻ → đắt</option><option value="pd">Giá cao → thấp</option><option value="ap">Giá/m² thấp</option><option value="nw">Căn mới nhất</option><option value="fd">Tầng cao → thấp</option></select></div>
+<div class="row"><input id="q" type="search" placeholder="Tìm mã căn, tòa (STU.5543, SA5)…" autocomplete="off"><select id="sort" aria-label="Sắp xếp"><option value="pa">Rẻ → đắt</option><option value="pd">Đắt → rẻ</option><option value="ap">Giá/m² thấp</option><option value="nw">Căn mới nhất</option><option value="fd">Tầng cao → thấp</option></select></div>
 <div class="chips" id="types"></div>
 <div class="chips" id="zones"></div>
 <div class="chips" id="prices"></div>

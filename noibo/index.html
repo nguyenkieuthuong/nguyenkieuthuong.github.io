@@ -44,13 +44,13 @@ header{background:var(--g);color:#fff;position:sticky;top:0;z-index:5}
 .chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
 .row{display:flex;gap:8px}
 .row input{flex:1;border:1.5px solid var(--line);background:transparent;border-radius:14px;padding:10px 14px;font-size:16px;min-height:46px}
-.row select{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px;font-size:16px;min-height:46px}
+.row input{min-width:0}.row select{flex:none;width:104px;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px 6px;font-size:16px;min-height:46px}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .cnt{font-size:14px;color:var(--mute);margin:0 16px 4px}
 </style>
 <div class="wrap">
 <div class="ctl">
-<div class="row"><input id="q" type="search" placeholder="Tìm mã thật, mã CTV, SĐT chủ nhà…" autocomplete="off"><button class="tbtn" id="pgo0" type="button">Phiếu dòng vốn</button><select id="sort" aria-label="Sắp xếp"><option value="pa">Mới cập nhật · rẻ → đắt</option><option value="pd">Giá cao → thấp</option><option value="ap">Giá/m² thấp</option><option value="nw">Căn mới nhất</option><option value="fd">Tầng cao → thấp</option></select></div>
+<div class="row"><input id="q" type="search" placeholder="Tìm mã căn, mã CTV, SĐT…" autocomplete="off"><button class="tbtn" id="pgo0" type="button">PTG</button><select id="sort" aria-label="Sắp xếp"><option value="pa">Rẻ → đắt</option><option value="pd">Đắt → rẻ</option><option value="ap">Giá/m² thấp</option><option value="nw">Căn mới nhất</option><option value="fd">Tầng cao → thấp</option></select></div>
 <div class="chips" id="types"></div>
 <div class="chips" id="zones"></div>
 <div class="chips" id="prices"></div>
@@ -144,7 +144,7 @@ function draw(){
 function info(o){return `${o.t} ${tw(o)} – mã ${o.c} (${o.i})${o.a?' – '+o.a+'m²':''}${o.f?' – tầng '+o.f:''}${o.d?' – '+o.d:''}${o.n?' – '+o.n:''} – ${ty(o.p)} ${lbl(o)}`}
 function open(c){const o=D.find(x=>x.i===c);if(!o)return;
  const rows=[['Mã căn thật',o.c],['Mã CTV',o.i],['SĐT chủ nhà',ph(o.ph)],['Chủ nhà',o.on],['Ghi chú',o.nt],['Cập nhật giá',o.u],['Loại căn',o.t],['Tòa',tw(o)],['Diện tích',o.a&&String(o.a).replace('.',',')+' m²'],['Tầng',o.f],['Hướng ban công',o.d],['View',o.vw],['Nội thất',o.n],['Pháp lý',o.l],['Vay',o.v],['Đơn giá',o.a&&Math.round(o.p/o.a)+' tr/m²']].filter(r=>r[1]);
- $('det').innerHTML=`<h3>${esc(o.t)} · ${esc(tw(o))}</h3><div><span class="big">${ty(o.p)}</span> <small style="color:var(--mute);font-weight:600">${lbl(o)}</small></div><dl class="kv">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl><div class="act">${(ph(o.ph).match(/0\d{9}/)||[])[0]?`<a class="pri" href="https://zalo.me/${ph(o.ph).match(/0\d{9}/)[0]}">Zalo chủ nhà</a>`:''}<button id="pgo">Phiếu dòng vốn</button><button id="cp2">Sao chép SĐT</button><button id="cp">Sao chép thông tin</button></div>`;
+ $('det').innerHTML=`<h3>${esc(o.t)} · ${esc(tw(o))}</h3><div><span class="big">${ty(o.p)}</span> <small style="color:var(--mute);font-weight:600">${lbl(o)}</small></div><dl class="kv">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl><div class="act">${(ph(o.ph).match(/0\d{9}/)||[])[0]?`<a class="pri" href="https://zalo.me/${ph(o.ph).match(/0\d{9}/)[0]}">Zalo chủ nhà</a>`:''}<button id="pgo">PTG</button><button id="cp2">Sao chép SĐT</button><button id="cp">Sao chép thông tin</button></div>`;
  $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(info(o));$('cp').textContent='Đã sao chép ✓'}catch(e){$('cp').textContent='Không sao chép được'}};
  $('pgo').onclick=()=>{$('dlg').close();window.openDV&&openDV({...o,tw:tw(o)})};const b2=$('cp2');b2.onclick=async()=>{try{await navigator.clipboard.writeText(ph(o.ph));b2.textContent='Đã sao chép ✓'}catch(e){b2.textContent='Không sao chép được'}};
  $('dlg').showModal()}
